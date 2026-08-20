@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hydra - Controle de Hidratação</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span>💧</span>
+            <h1>Hydra</h1>
+        </div>
+
+        <p>Cuide da sua hidratação todos os dias.</p>
+    </header>
+
+
+    <main class="container">
+
+        <!-- CARD PRINCIPAL -->
+        <section class="card principal">
+
+            <div class="saudacao">
+                <h2>Olá! 💙</h2>
+                <p>Vamos cuidar da sua hidratação hoje?</p>
+            </div>
+
+            <div class="progresso">
+
+                <div class="circulo">
+                    <div>
+                        <strong id="porcentagem">0%</strong>
+                        <span>da meta</span>
+                    </div>
+                </div>
+
+                <div class="dados">
+                    <h3 id="consumo">0 ml</h3>
+                    <p>de <span id="metaTexto">2000 ml</span></p>
+                </div>
+
+            </div>
+
+            <div class="barra">
+                <div id="barraProgresso"></div>
+            </div>
+
+            <p id="mensagem" class="mensagem">
+                Comece registrando sua primeira água! 💧
+            </p>
+
+        </section>
+
+
+        <!-- ADICIONAR ÁGUA -->
+        <section class="card">
+
+            <h2>💧 Registrar água</h2>
+            <p class="descricao">Quanto você acabou de beber?</p>
+
+            <div class="botoesAgua">
+
+                <button onclick="adicionarAgua(200)">
+                    +200 ml
+                </button>
+
+                <button onclick="adicionarAgua(300)">
+                    +300 ml
+                </button>
+
+                <button onclick="adicionarAgua(500)">
+                    +500 ml
+                </button>
+
+            </div>
+
+            <div class="personalizado">
+
+                <input
+                    type="number"
+                    id="quantidadePersonalizada"
+                    placeholder="Quantidade em ml"
+                    min="1"
+                >
+
+                <button onclick="adicionarPersonalizado()">
+                    Adicionar
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- META -->
+        <section class="card">
+
+            <h2>🎯 Minha meta</h2>
+
+            <p class="descricao">
+                Defina a quantidade que você deseja acompanhar diariamente.
+            </p>
+
+            <div class="metaConfig">
+
+                <input
+                    type="number"
+                    id="novaMeta"
+                    placeholder="Ex: 2000"
+                    min="1"
+                >
+
+                <button onclick="alterarMeta()">
+                    Salvar meta
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEMBRETES -->
+        <section class="card">
+
+            <h2>⏰ Lembretes</h2>
+
+            <p class="descricao">
+                Ative os lembretes para não esquecer de beber água.
+            </p>
+
+            <div class="lembrete">
+
+                <label class="switch">
+                    <input type="checkbox" id="ativarLembretes">
+                    <span class="slider"></span>
+                </label>
+
+                <div>
+                    <strong>Ativar lembretes</strong>
+                    <p id="statusLembrete">
+                        Lembretes desativados
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="intervalo">
+
+                <label for="intervalo">
+                    Lembrar a cada:
+                </label>
+
+                <select id="intervalo">
+
+                    <option value="30">
+                        30 minutos
+                    </option>
+
+                    <option value="60" selected>
+                        1 hora
+                    </option>
+
+                    <option value="120">
+                        2 horas
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTÓRICO DO DIA -->
+        <section class="card">
+
+            <div class="tituloComBotao">
+
+                <div>
+                    <h2>📋 Hoje</h2>
+                    <p class="descricao">
+                        Registro do seu consumo.
+                    </p>
+                </div>
+
+                <button
+                    class="botaoPequeno"
+                    onclick="limparDia()"
+                >
+                    Reiniciar
+                </button>
+
+            </div>
+
+            <div id="listaHoje" class="lista">
+                <p class="vazio">
+                    Nenhum registro ainda.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- HISTÓRICO -->
+        <section class="card">
+
+            <h2>📅 Histórico</h2>
+
+            <p class="descricao">
+                Acompanhe seus registros anteriores.
+            </p>
+
+            <div id="historico" class="historico">
+                <p class="vazio">
+                    Seu histórico aparecerá aqui.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <div class="logoFooter">
+            💧 Hydra
+        </div>
+
+        <p>
+            Uma solução para ajudar pessoas a lembrar de beber água.
+        </p>
+
+        <small>
+            Projeto de Design Thinking — Do problema à solução
+        </small>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
